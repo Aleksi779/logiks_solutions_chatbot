@@ -7,140 +7,286 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="chat-container">
-        <div class="chat-header">
-            <h1>Company Assistant</h1>
-            <p>Ask me anything about our company!</p>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i> Logiks Solutions AI Chatbot
+                </div>
+            </div>
         </div>
-        
-        <div class="chat-messages" id="chatMessages">
-            <div class="message bot-message">
-                <div class="message-content">
-                    <div class="avatar bot-avatar">🤖</div>
-                    <div class="text">
-                        Hello! I'm your company assistant. How can I help you today?
+    </header>
+
+    <!-- Main Section -->
+    <section class="main-section">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Info Panel -->
+                <div class="info-panel">
+                    <div class="welcome-card">
+                        <h1><i class="fas fa-comments"></i> Welcome to Logiks Solutions AI Assistant</h1>
+                        <p class="intro-text">This chatbot has comprehensive information about Logiks Solutions from LinkedIn and the official website. Ask questions and get instant, accurate responses about our company.</p>
+                        
+                        <div class="disclaimer">
+                            <p><strong>Note:</strong> I don't have complete information about the company, but I can help you with the following topics:</p>
+                        </div>
+                    </div>
+
+                    <div class="topics-grid">
+                        <div class="topic-card">
+                            <div class="topic-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h3>Company Information</h3>
+                            <ul>
+                                <li>What is Logiks Solutions</li>
+                                <li>Company overview</li>
+                                <li>Vision and mission</li>
+                                <li>Our values</li>
+                                <li>Contact information</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="topic-card">
+                            <div class="topic-icon">
+                                <i class="fas fa-warehouse"></i>
+                            </div>
+                            <h3>WMS & Automation</h3>
+                            <ul>
+                                <li>WMS and Automation Service</li>
+                                <li>Each module of WMS with descriptions</li>
+                                <li>Benefits of choosing WMS</li>
+                                <li>Pain points and problems WMS solved</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card">
+                            <div class="topic-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3>Services & Partnerships</h3>
+                            <ul>
+                                <li>Services and specializations</li>
+                                <li>Partnerships and initiatives</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card">
+                            <div class="topic-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h3>Consulting Process</h3>
+                            <ul>
+                                <li>Consulting process information</li>
+                                <li>Steps of consulting process</li>
+                                <li>How consulting process is done</li>
+                                <li>Problems consulting solves</li>
+                                <li>Detailed overview and timeline</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card">
+                            <div class="topic-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <h3>FAQ & Support</h3>
+                            <ul>
+                                <li>Any FAQ questions about Logiks Solutions</li>
+                                <li>General inquiries</li>
+                                <li>Support information</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Panel -->
+                <div class="chat-panel">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div class="bot-info">
+                                <div class="bot-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="bot-details">
+                                    <h3>AI Assistant</h3>
+                                    <span class="status">Online</span>
+                                </div>
+                            </div>
+                            <button class="clear-btn" onclick="clearChat()">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message bot-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    <p>Hello! I'm here to help you learn about Logiks Solutions. You can ask me about our company overview, WMS services, consulting process, or any other topics listed on the left. What would you like to know?</p>
+                                    <span class="message-time">Just now</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-section">
+                            <div class="quick-questions">
+                                <button class="quick-btn" onclick="sendQuickMessage('What is Logiks Solutions?')">
+                                    What is Logiks Solutions?
+                                </button>
+                                <button class="quick-btn" onclick="sendQuickMessage('Tell me about WMS services')">
+                                    WMS Services
+                                </button>
+                                <button class="quick-btn" onclick="sendQuickMessage('How does consulting work?')">
+                                    Consulting Process
+                                </button>
+                            </div>
+                            
+                            <form id="chatForm" onsubmit="sendMessage(event)">
+                                <div class="input-wrapper">
+                                    <input 
+                                        type="text" 
+                                        id="messageInput" 
+                                        placeholder="Ask me anything about Logiks Solutions..."
+                                        required
+                                        autocomplete="off"
+                                    >
+                                    <button type="submit" class="send-btn">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        
-        <div class="chat-input-container">
-            <form id="chatForm" class="chat-form">
-                <input type="text" id="messageInput" name="msg" placeholder="Type your message here..." autocomplete="off" required>
-                <button type="submit" id="sendButton">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="22" y1="2" x2="11" y2="13"></line>
-                        <polygon points="22,2 15,22 11,13 2,9"></polygon>
-                    </svg>
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <div class="loading-indicator" id="loadingIndicator">
-        <div class="typing-animation">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </div>
+    </section>
 
     <script>
-        const chatForm = document.getElementById('chatForm');
-        const messageInput = document.getElementById('messageInput');
-        const chatMessages = document.getElementById('chatMessages');
-        const sendButton = document.getElementById('sendButton');
-        const loadingIndicator = document.getElementById('loadingIndicator');
-
-        chatForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
+        // Chat functionality
+        function sendMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
             
-            const message = messageInput.value.trim();
-            if (!message) return;
-
-            // Add user message to chat
-            addMessage(message, 'user');
-            
-            // Clear input and disable form
-            messageInput.value = '';
-            setLoading(true);
-
-            try {
-                // Send message to backend
-                const formData = new FormData();
-                formData.append('msg', message);
-
-                const response = await fetch('/get', {
+            if (message) {
+                addUserMessage(message);
+                input.value = '';
+                
+                // Show typing indicator
+                showTypingIndicator();
+                
+                // Send message to Flask backend
+                fetch('/get', {
                     method: 'POST',
-                    body: formData
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: 'msg=' + encodeURIComponent(message)
+                })
+                .then(response => response.text())
+                .then(data => {
+                    hideTypingIndicator();
+                    addBotMessage(data);
+                })
+                .catch(error => {
+                    hideTypingIndicator();
+                    addBotMessage('Sorry, I encountered an error. Please try again.');
                 });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const botResponse = await response.text();
-                
-                // Add bot response to chat
-                addMessage(botResponse, 'bot');
-                
-            } catch (error) {
-                console.error('Error:', error);
-                addMessage('Sorry, I encountered an error. Please try again.', 'bot');
-            } finally {
-                setLoading(false);
             }
-        });
+        }
 
-        function addMessage(text, sender) {
+        function sendQuickMessage(message) {
+            document.getElementById('messageInput').value = message;
+            sendMessage(new Event('submit'));
+        }
+
+        function addUserMessage(message) {
+            const chatMessages = document.getElementById('chatMessages');
             const messageDiv = document.createElement('div');
-            messageDiv.className = `message ${sender}-message`;
-            
-            const messageContent = document.createElement('div');
-            messageContent.className = 'message-content';
-            
-            const avatar = document.createElement('div');
-            avatar.className = `avatar ${sender}-avatar`;
-            avatar.textContent = sender === 'user' ? '👤' : '🤖';
-            
-            const textDiv = document.createElement('div');
-            textDiv.className = 'text';
-            textDiv.textContent = text;
-            
-            messageContent.appendChild(avatar);
-            messageContent.appendChild(textDiv);
-            messageDiv.appendChild(messageContent);
-            
+            messageDiv.className = 'message user-message';
+            messageDiv.innerHTML = `
+                <div class="message-content">
+                    <p>${message}</p>
+                    <span class="message-time">${getCurrentTime()}</span>
+                </div>
+                <div class="message-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            `;
             chatMessages.appendChild(messageDiv);
-            
-            // Scroll to bottom
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
-        function setLoading(isLoading) {
-            if (isLoading) {
-                sendButton.disabled = true;
-                messageInput.disabled = true;
-                loadingIndicator.style.display = 'block';
-            } else {
-                sendButton.disabled = false;
-                messageInput.disabled = false;
-                loadingIndicator.style.display = 'none';
-                messageInput.focus();
+        function addBotMessage(message) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot-message';
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>${message}</p>
+                    <span class="message-time">${getCurrentTime()}</span>
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot-message typing-message';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
             }
         }
 
-        // Focus on input when page loads
-        window.addEventListener('load', function() {
-            messageInput.focus();
-        });
+        function clearChat() {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = `
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hello! I'm here to help you learn about Logiks Solutions. You can ask me about our company overview, WMS services, consulting process, or any other topics listed on the left. What would you like to know?</p>
+                        <span class="message-time">Just now</span>
+                    </div>
+                </div>
+            `;
+        }
 
-        // Handle Enter key
-        messageInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                chatForm.dispatchEvent(new Event('submit'));
-            }
+        function getCurrentTime() {
+            return new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+
+        // Auto-focus input on load
+        window.addEventListener('load', () => {
+            document.getElementById('messageInput').focus();
         });
     </script>
 </body>
