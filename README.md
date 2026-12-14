@@ -1,5 +1,6 @@
 # logiks_solutions_chatbot
 
+This is a showcase project of a real company. It is a chatbot which has all the public information about the company and can help costumers with questions any time.
 
 # How to run?
 ### Steps:
